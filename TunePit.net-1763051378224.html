@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sümeyramm💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #0b0c2a;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Lobster', cursive;
+    color: white;
+    text-align: center;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.2; }
+  }
+
+  .intro {
+    font-size: 6vw;
+    animation: fadeInOut 3s ease-in-out forwards;
+  }
+
+  @keyframes fadeInOut {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  .main {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 1.5s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  h1 {
+    font-size: 7vw;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  h2 {
+    margin-top: 8px;
+    font-size: 4.5vw;
+    opacity: 0.9;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #66f, 0 0 30px #99f; }
+    to { text-shadow: 0 0 25px #fff, 0 0 35px #99f, 0 0 45px #bbf; }
+  }
+
+  .buttons {
+    margin-top: 5vh;
+    display: flex;
+    gap: 40px;
+  }
+
+  button {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 4.5vw;
+    cursor: pointer;
+    color: white;
+    transition: transform 0.2s;
+    font-family: 'Lobster', cursive;
+  }
+
+  #yesBtn {
+    background-color: #ff1493;
+    box-shadow: 0 0 20px #ff66b2;
+  }
+
+  #noBtn {
+    background-color: #999;
+    position: relative;
+  }
+
+  button:active {
+    transform: scale(1.05);
+  }
+
+  #message {
+    display: none;
+    font-size: 5.5vw;
+    margin-top: 4vh;
+    animation: glow 1.5s ease-in-out infinite alternate;
+  }
+
+  .hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: 0;
+    color: #ff66b2;
+    font-size: 25px;
+    animation: floatUp 6s linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+  }
+
+  audio {
+    position: absolute;
+    bottom: 10px;
+    width: 80%;
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro">Bir şey söylemek istiyorum...</div>
+
+<div class="main" id="main">
+  <h1>Barışalımmı Aşkımmm? 💞</h1>
+  <h2>Seni çooook seviyorumm &lt;3<br>💖 Sümeyramm💖</h2>
+
+  <div class="buttons">
+    <button id="yesBtn">Evet 💖</button>
+    <button id="noBtn">Hayır 😢</button>
+  </div>
+
+  <div id="message">Biliyordum Evet diyeceğini askımm😍💞</div>
+  <div class="hearts" id="hearts"></div>
+</div>
+
+<audio controls autoplay loop>
+  <source src="https://www.mboxdrive.com/Sezen-Aksu-Tukenecegiz.mp3" type="audio/mp3">
+  Tarayıcın müziği desteklemiyor :(
+</audio>
+
+<script>
+  // Giriş sahnesi
+  setTimeout(() => {
+    document.getElementById('intro').style.display = 'none';
+    document.getElementById('main').style.display = 'flex';
+  }, 3000);
+
+  // Yıldızlar animasyonu
+  const starCount = 100;
+  for (let i = 0; i < starCount; i++) {
+    const star = document.createElement('div');
+    star.classList.add('star');
+    star.style.left = Math.random() * window.innerWidth + 'px';
+    star.style.top = Math.random() * window.innerHeight + 'px';
+    star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+    star.style.animationDuration = (1 + Math.random() * 2) + 's';
+    document.body.appendChild(star);
+  }
+
+  // Kalpler animasyonu
+  const hearts = document.getElementById('hearts');
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+    heart.innerText = Math.random() > 0.5 ? '💞' :'💗';
+    hearts.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+  setInterval(createHeart, 250);
+
+  // Butonlar
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const message = document.getElementById('message');
+
+  yesBtn.addEventListener('click', () => {
+    message.style.display = 'block';
+    document.querySelector('.buttons').style.display = 'none';
+  });
+
+  function moveNoButton() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 120);
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  }
+
+  noBtn.addEventListener('mouseover', moveNoButton);
+  noBtn.addEventListener('touchstart', moveNoButton);
+</script>
+
+</body>
+</html>
